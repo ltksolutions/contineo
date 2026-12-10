@@ -6,10 +6,10 @@
 > **Tento súbor je indícia, `git log` je pravda.** Keď si protirečia, verí sa
 > gitu a NEXT.md sa opraví. Aktualizuje sa pri rituáli **„Poupratuj"**.
 
-Posledná aktualizácia: **2026-11-04** (Videoarchív v manuáloch ISSF-05
-a ISSF-00 na schválení; nové znenie predvyplní zodpovednú osobu a právny
-základ z platného, #556). Predtým 3. 11. (prevod PDF modelom s kontrolou slov
-ADR-046 #536–#544, citácia na stranu PDF aj vo widgete #549–#555). Staršie
+Posledná aktualizácia: **2026-12-10** (od 4. 11. žiadna zmena kódu; ISSF-00
+a ISSF-05 s Videoarchívom zverejnené, podnet LPO odoslaný 27. 10., #558).
+Predtým 4. 11. (nové znenie predvyplní zodpovednú osobu a právny základ,
+#556) a 3. 11. (prevod PDF modelom ADR-046, citácia na stranu PDF). Staršie
 dni sú v `docs/DEVLOG.md`.
 
 ---
@@ -33,9 +33,8 @@ Naživo neoverené: povýšenie kolegu z widgetu pri prihlásení (#506).
 odpovedá podľa znenia platného k dňu (ADR-024), členenie zo štruktúry
 Markdownu (ADR-035), druhy a hierarchia dokumentov (ADR-034). Bežný
 používateľ vidí dokumenty, nie zdroje (ADR-041, #449–#452) — **naživo
-neoverené**. Manuály ISSF sú zverejnené všetky; **ISSF-05 (Videoarchív) a ISSF-00
-čakajú na schválenie** (Agáta Galková, od 4. 11.), v ostatných ostal
-„Stav k: 9. 10. 2026". Nové znenie predvyplní zodpovednú osobu a právny
+neoverené**. Manuály ISSF sú zverejnené všetky, ISSF-05 (Videoarchív) a ISSF-00
+v znení od 4. 11.; v ostatných ostal „Stav k: 9. 10. 2026". Nové znenie predvyplní zodpovednú osobu a právny
 základ z platného (#556, dodatok D91). Citácia vedie na stranu PDF
 s náhľadom a prehliadačom strán, aj vo widgete ISSF (#549–#555).
 
@@ -74,8 +73,9 @@ Retencia (ADR-012) beží v režime `report`.
 a `ins`/`del.diff-mark` kontroly slov).
 
 **Dve overenia k manuálom** (kolo 2 je rozhodnuté a manuály zverejnené):
-pri zápisoch pre laikov (ISSF-05) — **podnet ŠTK poslaný 27. 10., čaká sa
-na odpoveď**, kto zápis uzatvára;
+pri zápisoch pre laikov (ISSF-00 a ISSF-05 si protirečia, kto zápis
+uzatvára) — **otázka pre ŠTK pripravená 27. 10., odoslanie nepotvrdené**
+(`~/Downloads/Otazka_STK_zapisy_pre_laikov_2026-10-27.docx`);
 lehotu „žiadosť o predĺženie licencie najskôr 30 dní pred skončením"
 (ISSF-00) overiť s Oddelením vzdelávania trénerov.
 
@@ -83,10 +83,9 @@ lehotu „žiadosť o predĺženie licencie najskôr 30 dní pred skončením"
 (Organizácia › Zdroje › Konektory, potom „Živé zdroje" kanála ISSF); výber zdrojov
 sa vo widgete objaví do hodiny bez nasadenia.
 
-**Podnet legislatíve: RaPP a Stanovy verzus prax ISSF** — päť bodov
-(27. 10. pribudol bod 5, zrušenie registrácie hráča aj písomne,
-`~/Downloads/Podnet_RaPP_Stanovy_prax_ISSF_2026-10-27.docx`); poslať LPO
-a pri poplatku 0,50 € zistiť, na základe čoho ho ISSF účtuje.
+**Podnet legislatíve: RaPP a Stanovy verzus prax ISSF** — päť bodov,
+**odoslaný LPO 27. 10.**; čaká sa na rozhodnutie A/B pri každom bode.
+Pri poplatku 0,50 € zostáva zistiť, na základe čoho ho ISSF účtuje.
 
 **🔴 Ako DPO: súhlas s účelom „história otázok“** (H1) — nasadené 30. 9.
 pred súhlasom, na pokyn Jána; záznam o spracúvaní a `/privacy` sú doplnené.
@@ -126,11 +125,13 @@ počty v `retention[].helpdesk`).
 
 ## Najbližšie kroky
 
-**Hneď:** manuály ISSF-05 a ISSF-00 na schválení — pred zverejnením
-určiť zodpovednú osobu (koncepty vznikli pred #556). Pri najbližšom novom
-znení overiť naživo, že sa osoba aj základ predvyplnili.
+**Hneď:** `/design-sync` pred 14. 12., keď samostatný Claude Design
+končí (od 2. 11. pribudli `.check-*` a `ins`/`del.diff-mark`). Pri
+najbližšom novom znení overiť naživo, že sa osoba aj základ predvyplnili
+(#556).
 
-1. **Rozpis ÚLK poslať na schválenie** — kontrola slov už nebráni. Pri
+1. **Rozpis ÚLK** je v knižnici zverejnený (účinný od 1. 7. 2026); na
+   detaile overiť, či je to už znenie z prevodu modelom. Pri
    najbližšom prevode iného PDF pozrieť, koľko položiek kontroly ostane
    a či nejde zase o artefakt textovej vrstvy (`docs/TODO.md`, „Prevod PDF
    modelom a kontrola slov").
@@ -139,8 +140,8 @@ znení overiť naživo, že sa osoba aj základ predvyplnili.
    ľudia reagovali). Od 31. 10. pozrieť v štatistike kanála skutočný podiel
    „nenašlo sa". Staré tickety
    „Fwd:" od kolegov (7) — odpovedať pôvodnému pisateľovi ručne.
-   **Poslať podnet legislatíve** (päť bodov); odpoveď ŠTK k ISSF-05
-   a overenie s Oddelením vzdelávania trénerov.
+   **Poslať otázku ŠTK** k zápisom pre laikov (ak ešte neodišla)
+   a overiť lehotu licencie s Oddelením vzdelávania trénerov.
 3. **Prejsť naživo** Prehľad, `/library` s prepínačom druhu, jeden dokument
    a jeden zákon (ADR-041, #450–#452 nasadené bez pohľadu v prehliadači).
    **Kontrola súladu Stanov proti Zákonu o športe:** existujúca kontrola
