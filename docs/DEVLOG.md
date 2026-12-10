@@ -10,6 +10,28 @@
 
 ---
 
+## 2026-12-10 — Poupratanie po piatich týždňoch bez kódu
+
+Od 4. 11. do `main` neprišla žiadna zmena kódu; jediný commit je #558
+(TODO: podnet LPO odoslaný 27. 10., otázka pre ŠTK k zápisom pre laikov).
+Otvorený zostáva len návrh #423 (ORG-ai-prehlad, Design artefakt).
+
+**`NEXT.md` po piatich týždňoch klamal na troch miestach**, overené proti
+gitu a knižnici cez MCP Contineo (len čítanie):
+
+- ISSF-00 a ISSF-05 s Videoarchívom už nie sú „na schválení" — sú
+  zverejnené v znení účinnom od 4. 11.
+- Podnet LPO nie je „poslať", ale odoslaný 27. 10. (#558).
+- Otázka pre ŠTK nie je „poslaná, čaká sa na odpoveď" — podľa #558 je len
+  pripravená a odoslanie nie je potvrdené.
+
+V `docs/TODO.md` bola ešte otvorená odrážka „o" v kontrole slov, hoci ju
+opravil #551 už 3. 11.
+
+**Čo si odniesť:** stav schvaľovania sa dá overiť z knižnice za pár sekúnd;
+pri „Zorientuj sa" po dlhšej pauze sa oplatí pozrieť ho tam, nie veriť
+`NEXT.md`. Najbližší termín je `/design-sync` pred 14. 12.
+
 ## 2026-11-04 — Videoarchív v manuáloch ISSF a predvyplnené nové znenie
 
 Do manuálu ISSF-05 pribudla časť 6 „Videoarchív zápasov" podľa pomocníka
