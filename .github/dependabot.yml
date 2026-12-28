@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Menšie aktualizácie raz týždenne v jednom PR, veľké verzie každá zvlášť
+  - package-ecosystem: "npm"
+    directories:
+      - "/app"
+      - "/web"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Bratislava"
+    open-pull-requests-limit: 3
+    # Nová verzia počká, kým sa ukáže, či nie je chybná alebo podvrhnutá
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Typy musia zodpovedať verzii Node.js, na ktorej projekt beží
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
