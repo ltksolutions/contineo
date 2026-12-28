@@ -102,7 +102,7 @@
     "@types/turndown": "^5.0.6",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
-    "typescript": "^5.0.0",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   },
   "overrides": {
