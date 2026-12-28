@@ -4,6 +4,14 @@ Všetky podstatné zmeny projektu Contineo. Formát vychádza z [Keep a Changelo
 
 ## [Unreleased]
 
+### Bezpečnostné aktualizácie knižníc (2026-12-28)
+
+- Next.js 16.5.3 a `sharp` 0.35.6 v aplikácii aj na webe, k tomu menšie verzie
+  ďalších knižníc vrátane Tiptapu a `pdfjs-dist` (#561).
+- Menšie opravy nepriamych a vývojových knižníc v jednom PR namiesto 14:
+  `hono`, `qs`, `body-parser`, `fast-uri`, `ip-address`, `cross-spawn`, `dompurify`
+  a ďalšie. Bez zmeny správania.
+
 ### Nové znenie predvyplní zodpovednú osobu a právny základ z platného (2026-11-04, #556)
 
 - Pri nahratí nového znenia sa z platného prevezme zodpovedná osoba — len
