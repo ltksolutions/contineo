@@ -4,6 +4,17 @@ Všetky podstatné zmeny projektu Contineo. Formát vychádza z [Keep a Changelo
 
 ## [Unreleased]
 
+### Ovládač MongoDB 7 (2026-12-28)
+
+Bezpečnostná aktualizácia balíka `mongodb` v `app` zo 6.21.0 na 7.10.1.
+Vetva 6 opravu nedostala, preto prechod na hlavnú verziu.
+
+- Ovládač 7 už nezapisuje typ súboru na vrchnú úroveň záznamu GridFS.
+  Nové súbory ho nesú v metadátach, staršie sa neprepisujú a čítanie pozná
+  oba tvary (`contentTypeOf` vo `fileStore.ts`).
+- Rovnako zapisuje typ aj skript `attach_original_files.mjs`.
+- Bez migrácie a bez zmeny správania pre používateľa.
+
 ### Bezpečnostné aktualizácie knižníc (2026-12-28)
 
 - Next.js 16.5.3 a `sharp` 0.35.6 v aplikácii aj na webe, k tomu menšie verzie

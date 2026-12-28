@@ -81,8 +81,9 @@ for (const [documentId, fileName] of Object.entries(MAPPING)) {
 
   const data = readFileSync(path)
   const stream = bucket.openUploadStream(fileName, {
-    contentType: "application/pdf",
+    // Ovládač MongoDB 7 typ na vrchnú úroveň záznamu nezapisuje — ide do metadát.
     metadata: {
+      contentType: "application/pdf",
       companyCode: doc.companyCode,
       actor: "script:attach_original_files",
       uploadedAt: new Date(),

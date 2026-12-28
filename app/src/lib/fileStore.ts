@@ -17,7 +17,7 @@
 
 import { createHash } from "node:crypto"
 import { Readable } from "node:stream"
-import { Binary, GridFSBucket, ObjectId } from "mongodb"
+import { Binary, GridFSBucket, ObjectId, type GridFSFile } from "mongodb"
 import { getDb } from "./mongodb"
 import { AppError } from "./appError"
 
@@ -87,6 +87,21 @@ async function bucket(): Promise<GridFSBucket> {
 export class FileStoreError extends AppError {}
 
 /**
+ * Typ súboru zo záznamu GridFS.
+ *
+ * Ovládač MongoDB 7 už `contentType` na vrchnú úroveň záznamu nezapisuje,
+ * preto ho nové súbory nesú v metadátach. Súbory uložené skôr ho majú na
+ * vrchnej úrovni a **neprepisujú sa** — čítanie preto pozná oba tvary.
+ */
+export function contentTypeOf(record: Pick<GridFSFile, "metadata">): string {
+  const inMetadata = record.metadata?.contentType
+  if (typeof inMetadata === "string" && inMetadata) return inMetadata
+  const legacy = (record as { contentType?: unknown }).contentType
+  if (typeof legacy === "string" && legacy) return legacy
+  return "application/octet-stream"
+}
+
+/**
  * Názov súboru v **zloženom tvare Unicode (NFC)**.
  *
  * Safari na Macu posiela diakritiku rozloženú (NFD): „ý" ako „y" a samostatnú
@@ -119,8 +134,7 @@ export async function saveFile(
   name = cleanFileName(name)
   const b = await bucket()
   const stream = b.openUploadStream(name, {
-    contentType,
-    metadata: { companyCode, actor, uploadedAt: new Date(), sha256 },
+    metadata: { companyCode, actor, uploadedAt: new Date(), sha256, contentType },
   })
 
   await new Promise<void>((done, failed) => {
@@ -161,7 +175,7 @@ export async function fileInfo(
   return {
     id,
     name: record.filename,
-    contentType: record.contentType ?? "application/octet-stream",
+    contentType: contentTypeOf(record),
     bytes: record.length,
     sha256: (record.metadata?.sha256 as string | undefined) ?? null,
   }
@@ -231,7 +245,7 @@ export async function loadFile(
 
   return {
     data: Buffer.concat(parts),
-    contentType: record.contentType ?? "application/octet-stream",
+    contentType: contentTypeOf(record),
     name: record.filename,
   }
 }
@@ -410,8 +424,7 @@ export async function finishUpload(
     chunkSize: s.chunkSize,
     uploadDate: uploadedAt,
     filename: s.name,
-    contentType: "application/octet-stream",
-    metadata: { companyCode, actor, uploadedAt, sha256 },
+    metadata: { companyCode, actor, uploadedAt, sha256, contentType: "application/octet-stream" },
   })
   await chunks.updateMany({ files_id: s._id }, { $unset: { pendingUntil: "" } })
   await db.collection(UPLOADS_COLLECTION).deleteOne({ _id: s._id })
