@@ -4,6 +4,13 @@ Všetky podstatné zmeny projektu Contineo. Formát vychádza z [Keep a Changelo
 
 ## [Unreleased]
 
+### Náhľady strán PDF nezapisujú upozornenia o písmach (2026-12-30)
+
+- Pri vykresľovaní strán pre widget knižnica `pdfjs-dist` zapisovala do logov
+  aj drobnosti v dokumente, ktoré sama obíde („TT: undefined function"). Teraz
+  zapisuje len chyby. Vykreslenie strán sa nemení a strana, ktorá sa
+  nepodarí, sa zapíše ako doteraz (`pdfThumb.ts`).
+
 ### Ovládač MongoDB 7 (2026-12-28)
 
 Bezpečnostná aktualizácia balíka `mongodb` v `app` zo 6.21.0 na 7.10.1.

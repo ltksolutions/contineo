@@ -38,6 +38,11 @@ async function openPdf(data: Uint8Array) {
     useWorkerFetch: false,
     useSystemFonts: false,
     standardFontDataUrl: STANDARD_FONTS,
+    // Len chyby, bez upozornení: pdf.js hlási aj drobnosti v cudzom PDF, ktoré
+    // sám obíde („TT: undefined function" = písmo bez jemného vyhladenia),
+    // a v logoch zakrývajú skutočné problémy. Strana, ktorá sa nevykreslí,
+    // vyhodí výnimku a tú zapíše volajúci.
+    verbosity: pdfjs.VerbosityLevel.ERRORS,
   })
 }
 
